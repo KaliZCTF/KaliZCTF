@@ -27,6 +27,7 @@
           <strong>实训导航</strong>
         </span>
       </a>
+      <button class="present-entry" type="button" id="enter-present">放映</button>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="打开菜单">
         <span></span><span></span><span></span>
       </button>
@@ -44,7 +45,7 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" data-slide="1">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="kicker"><span>01</span> 网络技术竞赛实训</p>
@@ -77,12 +78,12 @@
 
     <section id="week" class="block">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-slide="2">
           <p class="kicker"><span>02</span> 本周看板</p>
           <h2>第 1 周：先走通一次</h2>
           <p>每周只改下面三格。交作业的位置还没定，记录先写在自己的文档里，上课带来。</p>
         </header>
-        <div class="board">
+        <div class="board" data-slide="2">
           <article class="card">
             <p class="card-tag tag-cyan">读</p>
             <h3>Hello-CTF · 快速开始</h3>
@@ -101,7 +102,8 @@
             <p>按「题目、考点、卡点、做法」写在自己的文档里。交到哪里确定后，只改这一格。</p>
           </article>
         </div>
-        <div class="check-block">
+        <div class="check-block" data-slide="3">
+          <p class="kicker slide-only"><span>02</span> 本周看板</p>
           <h3>第一周清单</h3>
           <ul class="checks">
             <li><label><input type="checkbox" data-check="open-hello"><span>能打开 Hello-CTF</span></label></li>
@@ -114,7 +116,7 @@
       </div>
     </section>
 
-    <section id="sites" class="block">
+    <section id="sites" class="block" data-slide="4">
       <div class="wrap">
         <header class="sec-head">
           <p class="kicker"><span>03</span> 两个网站</p>
@@ -150,21 +152,26 @@
 
     <section id="path" class="block">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-slide="5">
           <p class="kicker"><span>04</span> 学习路线</p>
           <h2>主线三条，后面再分方向</h2>
           <p>主线是杂项、流量分析和 Web，和网络课里的编码、抓包、网站基础接得上。逆向和 Pwn 等有了 C 语言和 Linux 基础再开。</p>
         </header>
 
-        <ol class="loop">
+        <ol class="loop" data-slide="5">
           <li><b>01</b><span>课前读一节</span></li>
           <li><b>02</b><span>课上复现一道</span></li>
           <li><b>03</b><span>课后到 CTF² 交旗</span></li>
           <li><b>04</b><span>写下四行记录</span></li>
         </ol>
 
+        <header class="sec-head slide-only" data-slide="6">
+          <p class="kicker"><span>04</span> 学习路线</p>
+          <h2>后半段：Web 到比赛</h2>
+        </header>
+
         <ol class="path">
-          <li style="--dot:#3ee0ff">
+          <li style="--dot:#3ee0ff" data-slide="5">
             <p class="when">第 1 周</p>
             <h3>认识比赛，走通一次提交</h3>
             <div class="split">
@@ -172,7 +179,7 @@
               <p><b>CTF²</b>注册并登录 MYDAS。打开一道最简单的题，走通「打开题目、提交 Flag」。</p>
             </div>
           </li>
-          <li style="--dot:#8b7cff">
+          <li style="--dot:#8b7cff" data-slide="5">
             <p class="when">第 2–4 周</p>
             <h3>杂项：编码、文件、压缩包、图片</h3>
             <div class="split">
@@ -180,7 +187,7 @@
               <p><b>CTF²</b>每周做几道简单杂项。先自己试，再看题解，然后自己再交一次。</p>
             </div>
           </li>
-          <li style="--dot:#ff4dcd">
+          <li style="--dot:#ff4dcd" data-slide="5">
             <p class="when">第 5–6 周</p>
             <h3>流量分析</h3>
             <div class="split">
@@ -188,7 +195,7 @@
               <p><b>CTF²</b>做简单流量题，当作这一阶段的小测验。</p>
             </div>
           </li>
-          <li style="--dot:#ffc14d">
+          <li style="--dot:#ffc14d" data-slide="6">
             <p class="when">第 7–11 周</p>
             <h3>Web：协议、信息、常见问题类型</h3>
             <div class="split">
@@ -196,7 +203,7 @@
               <p><b>CTF²</b>只做和当周考点对应的简单 Web 题。题由课堂上指定。</p>
             </div>
           </li>
-          <li style="--dot:#b6ff6a">
+          <li style="--dot:#b6ff6a" data-slide="6">
             <p class="when">第 12 周以后</p>
             <h3>查漏，然后去比赛</h3>
             <div class="split">
@@ -208,7 +215,7 @@
       </div>
     </section>
 
-    <section id="tracks" class="block">
+    <section id="tracks" class="block" data-slide="7">
       <div class="wrap">
         <header class="sec-head">
           <p class="kicker"><span>05</span> 五个方向</p>
@@ -257,13 +264,13 @@
 
     <section id="steps" class="block">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-slide="8">
           <p class="kicker"><span>06</span> 使用步骤</p>
           <h2>打开之后按这个顺序点</h2>
           <p>步骤按课上的用法写死。链接都会新开一页，教程和题目以原站为准。</p>
         </header>
 
-        <article id="hello" class="card manual">
+        <article id="hello" class="card manual" data-slide="8">
           <div class="manual-intro">
             <p class="card-tag tag-cyan">Hello-CTF</p>
             <h3>先读，再做配套题</h3>
@@ -309,7 +316,12 @@
           </ol>
         </article>
 
-        <article id="das" class="card manual manual-das">
+        <header class="sec-head slide-only" data-slide="9">
+          <p class="kicker"><span>06</span> 使用步骤</p>
+          <h2>CTF²：登录，选题，提交</h2>
+        </header>
+
+        <article id="das" class="card manual manual-das" data-slide="9">
           <div class="manual-intro">
             <p class="card-tag tag-magenta">CTF²</p>
             <h3>登录，选题，提交 Flag</h3>
@@ -353,12 +365,12 @@
 
     <section id="lab" class="block">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-slide="10">
           <p class="kicker"><span>07</span> 实验记录</p>
           <h2>每次只写四行</h2>
           <p>一张空表，加一份虚构样例，用来看篇幅和口气。课堂上会追问：你卡在哪，合上题解之后能不能自己再做出来。</p>
         </header>
-        <div class="lab-grid">
+        <div class="lab-grid" data-slide="10">
           <div class="sheet">
             <p class="sheet-kicker">空表</p>
             <ol>
@@ -378,7 +390,7 @@
             </ol>
           </div>
         </div>
-        <div id="stuck" class="card stuck">
+        <div id="stuck" class="card stuck" data-slide="11">
           <p class="kicker"><span>顺序</span> 卡住了就按这四步</p>
           <ol class="steps">
             <li>
@@ -414,7 +426,7 @@
       </div>
     </section>
 
-    <section id="terms" class="block">
+    <section id="terms" class="block" data-slide="12">
       <div class="wrap">
         <header class="sec-head">
           <p class="kicker"><span>08</span> 术语</p>
@@ -462,7 +474,7 @@
       </div>
     </section>
 
-    <section id="rules" class="block">
+    <section id="rules" class="block" data-slide="13">
       <div class="wrap">
         <header class="sec-head">
           <p class="kicker"><span>09</span> 守则与工具</p>
@@ -497,6 +509,14 @@
       </div>
     </section>
   </main>
+
+  <div class="slide-chrome" hidden>
+    <button type="button" data-slide-prev>上一页</button>
+    <p class="slide-count" aria-live="polite">1 / 13</p>
+    <button type="button" data-slide-next>下一页</button>
+    <button type="button" data-slide-full>全屏</button>
+    <button type="button" data-slide-exit>退出</button>
+  </div>
 
   <footer class="footer">
     <div class="wrap footer-inner">
@@ -549,6 +569,112 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((section) => spy.observe(section));
+
+    const slideTotal = 13;
+    const slideExit = {
+      1: "#top",
+      2: "#week",
+      3: "#week",
+      4: "#sites",
+      5: "#path",
+      6: "#path",
+      7: "#tracks",
+      8: "#hello",
+      9: "#das",
+      10: "#lab",
+      11: "#lab",
+      12: "#terms",
+      13: "#rules"
+    };
+    const chrome = document.querySelector(".slide-chrome");
+    const slideCount = document.querySelector(".slide-count");
+    let slide = 0;
+
+    function slideFromHash() {
+      const match = location.hash.match(/^#slide=(\d+)$/);
+      if (!match) return 0;
+      return Math.min(slideTotal, Math.max(1, Number(match[1])));
+    }
+
+    function showSlide(next) {
+      slide = Math.min(slideTotal, Math.max(1, next));
+      document.body.classList.add("present");
+      chrome.hidden = false;
+      document.querySelectorAll("[data-slide]").forEach((node) => {
+        node.classList.toggle("is-current", node.dataset.slide === String(slide));
+      });
+      slideCount.textContent = slide + " / " + slideTotal;
+      document.querySelector("[data-slide-prev]").disabled = slide === 1;
+      document.querySelector("[data-slide-next]").disabled = slide === slideTotal;
+      const hash = "#slide=" + slide;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+      window.scrollTo(0, 0);
+    }
+
+    function enterPresent(start) {
+      showSlide(start || 1);
+    }
+
+    function exitPresent() {
+      const back = slideExit[slide] || "#top";
+      document.body.classList.remove("present");
+      chrome.hidden = true;
+      document.querySelectorAll("[data-slide].is-current").forEach((node) => node.classList.remove("is-current"));
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      history.replaceState(null, "", back);
+      const target = document.querySelector(back);
+      if (target) target.scrollIntoView();
+      slide = 0;
+    }
+
+    document.querySelector("#enter-present").addEventListener("click", () => enterPresent(1));
+    document.querySelector("[data-slide-prev]").addEventListener("click", () => showSlide(slide - 1));
+    document.querySelector("[data-slide-next]").addEventListener("click", () => showSlide(slide + 1));
+    document.querySelector("[data-slide-exit]").addEventListener("click", exitPresent);
+    document.querySelector("[data-slide-full]").addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else document.documentElement.requestFullscreen().catch(() => {});
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!document.body.classList.contains("present")) return;
+      const tag = event.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        exitPresent();
+        return;
+      }
+      if (event.key === "f" || event.key === "F") {
+        event.preventDefault();
+        document.querySelector("[data-slide-full]").click();
+        return;
+      }
+      if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === " " || event.key === "PageDown") {
+        event.preventDefault();
+        if (slide < slideTotal) showSlide(slide + 1);
+      }
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "PageUp") {
+        event.preventDefault();
+        if (slide > 1) showSlide(slide - 1);
+      }
+      if (event.key === "Home") {
+        event.preventDefault();
+        showSlide(1);
+      }
+      if (event.key === "End") {
+        event.preventDefault();
+        showSlide(slideTotal);
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const next = slideFromHash();
+      if (next) showSlide(next);
+      else if (document.body.classList.contains("present")) exitPresent();
+    });
+
+    if (slideFromHash()) enterPresent(slideFromHash());
   </script>
 </body>
 </html>
