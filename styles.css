@@ -521,6 +521,7 @@ h3 { margin: 0 0 8px; font-size: 1.18rem; }
   color: var(--text);
   font-size: 0.92rem;
 }
+.split .wide { grid-column: 1 / -1; }
 
 .manual {
   display: grid;
@@ -756,6 +757,7 @@ body.present .path > li { padding-bottom: 8px; }
 body.present .path h3 { font-size: 1.08rem; margin-bottom: 6px; }
 body.present .split { gap: 8px; }
 body.present .split p { padding: 8px 10px; font-size: 0.95rem; line-height: 1.45; }
+body.present .path .split p:not(.wide) { display: none; }
 body.present .loop { margin-bottom: 12px; }
 body.present .loop li { padding: 8px 10px 6px; }
 body.present .sec-head p { font-size: 0.98rem; line-height: 1.5; }
