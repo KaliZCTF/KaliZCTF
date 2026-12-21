@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Url编码：百分号编码还原（公开经典题） · 题解区</title>
+  <meta name="description" content="Url编码复盘：识别百分号编码并用 CyberChef 一键解码。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-violet">Crypto URL 编码 · 公开经典题</p>
+      <h1>Url编码</h1>
+      <p class="doc-meta">考点：URL 编码识别与解码 · 对应第 2 讲 编码 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>题目给了一串 <code>%XX</code> 形式的字符，像乱码但特征明显：百分号后固定跟两位十六进制。</p>
+
+      <h2>考点分析</h2>
+      <p>URL 编码（百分号编码）：一个字节写成 <code>%XX</code> 的十六进制形式，用于在 URL 里安全传输特殊字符。可逆，无密钥——是编码不是加密。对应第 2 讲「编码」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>认特征：<code>%</code> 后跟两位十六进制，成串出现。</li>
+        <li>CyberChef 加「URL Decode」模块，一键解码（或 Python <code>urllib.parse.unquote</code>）。</li>
+        <li>得到明文，即 Flag。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>解码结果形如 <code>flag{...}</code>，以实际题目为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：URL 编码为什么存在（转义空格、<code>&amp;</code>、<code>?</code> 这类保留字符）？<code>%20</code> 是哪个字符（空格）？它和 Base64 怎么快速区分（<code>%XX</code> 成对 vs <code>+/=</code> 结尾）？</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

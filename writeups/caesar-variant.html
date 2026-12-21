@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>变异凯撒：递增偏移（公开经典题） · 题解区</title>
+  <meta name="description" content="变异凯撒复盘：偏移量逐位递增的凯撒变体解码。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-violet">Crypto 凯撒变体 · 公开经典题</p>
+      <h1>变异凯撒</h1>
+      <p class="doc-meta">考点：凯撒变体（递增偏移） · 古典密码 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>密文是 <code>afZ_r9VYfScOeO_UL^RU</code>。看起来像凯撒，但用固定偏移解不出可读内容——这就是「变异」的含义。</p>
+
+      <h2>考点分析</h2>
+      <p>递增偏移的凯撒变体：每一位字母的偏移量不相同，逐位递增。思路不变——拿已知明文开头（<code>flag{</code>）对齐密文开头，算出每位偏移，找出规律。对应古典密码部分。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>假设明文以 <code>flag{</code> 开头，与密文 <code>afZ_</code> 对齐。</li>
+        <li>算偏移：a→f 是 +5，f→l 是 +6，Z→a 是 +7——偏移量每移一位加一。</li>
+        <li>按「每位偏移递增一」逐字符还原（几行 Python 或手推），得到明文。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p><code>flag{Caesar_variation}</code>。以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：偏移也可以递减或跳变，这个思路怎么推广？遇到 <code>_</code>、<code>^</code> 这类非字母字符时，直接按 ASCII 码做减法比查字母表更省事——用 Python 逐位 <code>ord</code> 相减验证规律。</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

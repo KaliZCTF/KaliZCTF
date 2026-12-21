@@ -691,6 +691,8 @@ h3 { margin: 0 0 8px; font-size: 1.18rem; }
 
 .slide-only { display: none; }
 
+#print-deck { display: none; }
+
 .slide-chrome {
   display: none;
   position: fixed;
@@ -792,3 +794,123 @@ body.present .check-block h3 { font-size: 2rem; }
   html { scroll-behavior: auto; }
   .orb, .cur, .lift, .btn { animation: none; transition: none; }
 }
+
+/* 打印放映：Ctrl+P 输出 16:9 深色放映 PDF。页面由 index.html 底部脚本在 beforeprint 时按 data-slide 分组生成 */
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .nav, .footer, .slide-chrome, .bg, .hero-actions, body.home main { display: none !important; }
+
+  #print-deck { display: block; font-size: 18px; }
+  #print-deck .print-page {
+    width: 13.333in;
+    height: 7.5in;
+    overflow: hidden;
+    break-after: page;
+    background: var(--bg);
+    padding: 34px 40px 24px;
+  }
+  #print-deck .print-page:last-child { break-after: auto; }
+
+  #print-deck .slide-only { display: block; }
+  #print-deck .hero,
+  #print-deck .block { padding: 8px 0 16px; }
+  #print-deck .hero-grid { min-height: 0; align-content: start; }
+  #print-deck .hero-actions { display: none; }
+  #print-deck h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+  #print-deck h2 { font-size: clamp(2rem, 3.2vw, 2.7rem); }
+  #print-deck .sec-head { margin-bottom: 16px; }
+  #print-deck .sec-head p { font-size: 0.98rem; line-height: 1.5; }
+  #print-deck .term,
+  #print-deck .btn { box-shadow: none; }
+  #print-deck .loop { margin-bottom: 12px; }
+  #print-deck .loop li { padding: 8px 10px 6px; }
+  #print-deck .path > li { padding-bottom: 8px; }
+  #print-deck .path h3 { font-size: 1.08rem; margin-bottom: 6px; }
+  #print-deck .split { gap: 8px; }
+  #print-deck .split p { padding: 8px 10px; font-size: 0.95rem; line-height: 1.45; }
+  #print-deck .path .split p:not(.wide) { display: none; }
+  #print-deck .sheet li { padding: 8px 4px; }
+  #print-deck .steps li { padding: 8px 0; }
+  #print-deck .check-block { margin-top: 8px; }
+  #print-deck .check-block h3 { font-size: 2rem; }
+  #print-deck .tracks { gap: 12px; }
+  #print-deck .tracks article { padding: 16px 18px; }
+  #print-deck .tracks h3 { font-size: 1.05rem; }
+  #print-deck .tracks p:not(.card-tag) { margin: 0 0 6px; font-size: 0.95rem; }
+  #print-deck .glossary { gap: 10px; }
+  #print-deck .glossary div { padding: 12px 16px; }
+  #print-deck .glossary dd { margin: 4px 0 0; font-size: 0.95rem; }
+}
+
+/* 题解子页（writeups/）：窄屏下导航保持横排，正文用 .doc 排长文 */
+.sub .nav-links {
+  display: flex;
+  position: static;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.callout a { color: var(--cyan); }
+
+.doc {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 44px 24px 56px;
+}
+.doc h1 { margin: 10px 0 12px; font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.doc h2 {
+  margin: 30px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 1.3rem;
+}
+.doc p, .doc li { color: var(--muted); }
+.doc ol, .doc ul { margin: 0; padding-left: 22px; }
+.doc li { margin: 6px 0; }
+.doc a { color: var(--cyan); }
+.doc code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.doc pre {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(8, 10, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-x: auto;
+}
+.doc pre code { padding: 0; background: none; border: 0; }
+.doc img { max-width: 100%; border-radius: 14px; }
+.doc details {
+  margin: 12px 0;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.doc summary {
+  cursor: pointer;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 0.92rem;
+}
+.doc-meta {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.doc-back { margin-top: 34px; }

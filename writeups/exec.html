@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Exec：命令拼接入门（公开经典题） · 题解区</title>
+  <meta name="description" content="[ACTF2020 新生赛] Exec 复盘：ping 界面的命令执行拼接。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-cyan">Web 命令执行 · 公开经典题</p>
+      <h1>[ACTF2020 新生赛] Exec</h1>
+      <p class="doc-meta">考点：命令执行（管道拼接） · 对应第 11 讲 命令执行 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>页面让你输入一个 IP 并执行 ping 命令。这是命令注入最经典的场景：用户输入被原样拼进系统命令，分号、管道一接，就多执行了一条自己的命令。</p>
+
+      <h2>考点分析</h2>
+      <p>命令拼接符。<code>|</code> 把前一条命令的输出交给后一条（这里只需要它能让第二条命令执行起来）；<code>;</code> 顺序执行，同效。对应第 11 讲「命令执行」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>输入 <code>127.0.0.1 | ls</code>，页面在 ping 结果之外列出了当前目录的文件。</li>
+        <li>探一下根目录：<code>127.0.0.1 | ls /</code>，能看到 flag 文件。</li>
+        <li>读取它：<code>127.0.0.1 | cat /flag</code>，页面输出 Flag。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>页面直接输出 <code>flag{...}</code>。不同环境值不同，以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>常见卡点是分隔符没选对——有的题会过滤 <code>;</code> 或空格。课堂会追问：<code>|</code>、<code>&amp;&amp;</code>、<code>;</code> 三种拼接的区别是什么？如果空格被过滤还能怎么写？下一题 Ping Ping Ping 就会用到。</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

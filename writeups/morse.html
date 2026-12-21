@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>摩丝：摩斯电码解码（公开经典题） · 题解区</title>
+  <meta name="description" content="摩丝复盘：识别摩斯电码特征并查表解码。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-violet">Crypto 摩斯电码 · 公开经典题</p>
+      <h1>摩丝</h1>
+      <p class="doc-meta">考点：摩斯电码查表解码 · 方向：密码 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>题目给一段点（<code>.</code>）和划（<code>-</code>）的序列，分隔符是 <code>/</code>。看到字符集只剩这三种符号，就该条件反射：摩斯电码。</p>
+
+      <h2>考点分析</h2>
+      <p>摩斯电码：点划组合对应字母数字的查表编码。可逆、无密钥——和 Base64 一样属于「编码」而非「加密」。对应密码方向。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>确认字符集只有 <code>.</code>、<code>-</code>、分隔符 <code>/</code>。</li>
+        <li>CyberChef 加「From Morse Code」模块（Letter / Word 分隔符按 <code>/</code> 设置），或对照摩斯表手工查。</li>
+        <li>得到明文，按题目要求套 <code>flag{}</code>。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>解码出的明文即 Flag 内容，注意大小写和是否需要 <code>flag{}</code> 包装，以实际题目为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：摩斯电码是编码还是加密（查表可逆、无密钥——是编码）？为什么出题人爱用它（符号特征极其明显，几乎送分）？解码结果是数字串时，下一步通常还要做什么（可能是 MD5，或需要再套一层编码）？</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

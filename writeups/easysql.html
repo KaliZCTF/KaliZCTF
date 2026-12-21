@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>EasySQL：万能密码入门（公开经典题） · 题解区</title>
+  <meta name="description" content="[极客大挑战 2019] EasySQL 复盘：单引号闭合与恒真条件的万能密码。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-magenta">SQL 注入 · 公开经典题</p>
+      <h1>[极客大挑战 2019] EasySQL</h1>
+      <p class="doc-meta">考点：SQL 注入（万能密码） · 对应第 9 讲 注入 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>一个登录框，SQL 注入的第一课：输入构造好的字符串绕过验证，登录成功页面直接给出 Flag。</p>
+
+      <h2>考点分析</h2>
+      <p>字符型注入。后端把输入直接拼进这样的语句：<code>SELECT * FROM users WHERE username='$username' AND password='$password'</code>——输入没有被过滤，单引号可以闭合字符串，剩下的内容会被当成 SQL 逻辑执行。对应第 9 讲「注入」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>用户名输入单引号 <code>'</code>，密码随意，页面返回 SQL 语法错误——确认存在字符型注入。</li>
+        <li>构造万能密码登录，绕过验证。</li>
+        <li>登录成功，页面直接显示 Flag。</li>
+      </ol>
+      <details>
+        <summary>万能密码（点开查看）</summary>
+        <pre>username: admin' or 1=1#
+password: 123（任意）</pre>
+        <p><code>admin'</code> 闭合了 username 的单引号；<code>or 1=1</code> 恒真，WHERE 条件对全表成立；<code>#</code> 注释掉后面的 password 检查（<code>-- </code> 加空格同效）。</p>
+      </details>
+      <details>
+        <summary>其他可用形式（点开查看）</summary>
+        <ul>
+          <li><code>a' or true #</code>——用户名任意，密码随意。</li>
+          <li><code>1' or '1'='1</code>——用户名、密码两侧都填。</li>
+          <li>URL 编码：<code>username=admin'%20or%201=1%23&amp;password=123</code>。<code>%23</code> 是 <code>#</code> 的编码，直接写 <code>#</code> 可能被浏览器截断。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>登录成功后页面直接输出，形如 <code>flag{60f94177-044e-40dd-8378-e49b803a8362}</code>。不同环境值不同，以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>常见卡点是注释符没加或位置不对，导致语句还没闭合。课堂会追问：<code>1=1</code> 恒真为什么能绕过验证？数字型和字符型注入的差别是什么？合上这篇复盘，自己再交一次。</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

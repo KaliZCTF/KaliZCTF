@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>题解区 · 网络技术竞赛实训/网络与信息安全实训</title>
+  <meta name="description" content="已结课题目的复盘与题解。仅收录课堂已讲完、练习已归档的题目。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">返回主站</a>
+        <a href="#list">题目列表</a>
+        <a href="#format">收录与格式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="block">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker"><span>题解</span> Writeups</p>
+          <h2>公开经典题的教学整理</h2>
+          <p>这里收录平台上公开的经典学习题（BUUCTF 系入门题等）的教师整理复盘，只作教学用途，无保密内容。关键步骤和 Flag 默认折叠，点开才显示。</p>
+        </header>
+        <div class="callout">
+          <p>每篇按「题目背景、考点分析、复现步骤、复盘与追问」四段写。做完题先写自己的四行记录，再来看这里的复盘对照。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="list" class="block">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker"><span>01</span> 题目列表</p>
+          <h2>已发布</h2>
+          <p>按整理顺序排列。练过的题忘了做法，先回主站看板当讲那一节，再来看复盘。</p>
+        </header>
+        <div class="duo">
+          <article class="card lift">
+            <p class="card-tag tag-cyan">文件包含</p>
+            <h3>[HCTF 2018] WarmUp</h3>
+            <p>源码提示、白名单审计、问号截断加目录穿越，文件包含入门必刷。</p>
+            <p class="doc-meta">第 10 讲 文件 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="warmup.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-magenta">SQL 注入</p>
+            <h3>[极客大挑战 2019] EasySQL</h3>
+            <p>单引号闭合加恒真条件，万能密码绕过登录，SQL 注入第一课。</p>
+            <p class="doc-meta">第 9 讲 注入 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="easysql.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-cyan">文件包含</p>
+            <h3>[ACTF2020 新生赛] Include</h3>
+            <p>php://filter 编码读取源码，绕过代码执行拿到 Flag。</p>
+            <p class="doc-meta">第 10 讲 文件 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="include-file.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-cyan">Web 命令执行</p>
+            <h3>[ACTF2020 新生赛] Exec</h3>
+            <p>ping 界面的命令拼接，一个竖线就出 Flag。</p>
+            <p class="doc-meta">第 11 讲 命令执行 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="exec.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-cyan">Web 源码审计</p>
+            <h3>[极客大挑战 2019] Havefun</h3>
+            <p>猫猫页面藏着注释代码，F12 看一眼就懂。</p>
+            <p class="doc-meta">第 8 讲 信息收集 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="havefun.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-violet">Crypto 凯撒</p>
+            <h3>看我回旋踢</h3>
+            <p>synt 一眼看不出，ROT13 一转就对。</p>
+            <p class="doc-meta">古典密码 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="rot13.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-magenta">SQL 注入</p>
+            <h3>[极客大挑战 2019] LoveSQL</h3>
+            <p>万能密码之后的 union 注入标准四步。</p>
+            <p class="doc-meta">第 9 讲 注入 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="lovesql.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-violet">Crypto URL 编码</p>
+            <h3>Url编码</h3>
+            <p>百分号成对出现，URL Decode 一键还原。</p>
+            <p class="doc-meta">第 2 讲 编码 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="url-encode.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-amber">Misc 图片与压缩包</p>
+            <h3>二维码</h3>
+            <p>扫码只是起点，PNG 里还藏着一个加密包。</p>
+            <p class="doc-meta">第 4 讲 图片 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="qr-code.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-violet">Crypto 凯撒变体</p>
+            <h3>变异凯撒</h3>
+            <p>偏移量逐位递增的凯撒变体。</p>
+            <p class="doc-meta">古典密码 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="caesar-variant.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-magenta">SQL 注入</p>
+            <h3>[强网杯 2019] 随便注</h3>
+            <p>select 被过滤，堆叠注入换表绕过。</p>
+            <p class="doc-meta">第 9 讲 注入 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="supersqli.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-cyan">Web 命令执行绕过</p>
+            <h3>[GXYCTF2019] Ping Ping Ping</h3>
+            <p>空格和 flag 都被过滤的命令执行绕过。</p>
+            <p class="doc-meta">第 11 讲 命令执行 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="ping-ping-ping.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-violet">Crypto 哈希</p>
+            <h3>MD5</h3>
+            <p>32 位 hex 不可逆，在线库反查原文。</p>
+            <p class="doc-meta">方向：密码 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="md5.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-amber">Misc 流量分析</p>
+            <h3>easycap</h3>
+            <p>追踪 TCP 流，Flag 就在明文对话里。</p>
+            <p class="doc-meta">第 5 讲 流量分析 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="easycap.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-amber">Misc 流量分析</p>
+            <h3>被嗅探的流量</h3>
+            <p>明文登录流量，密码在网络里裸奔。</p>
+            <p class="doc-meta">第 5 讲 流量分析 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="sniffed-traffic.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-violet">Crypto Base64</p>
+            <h3>一眼就解密</h3>
+            <p>特征识别加一键解码，训练编码识别。</p>
+            <p class="doc-meta">第 2 讲 编码 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="base64-obvious.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-amber">Misc 流量分析</p>
+            <h3>wireshark</h3>
+            <p>管理员登录流量，过滤 POST 找密码。</p>
+            <p class="doc-meta">第 5 讲 流量分析 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="wireshark.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-magenta">SQL 注入</p>
+            <h3>[SUCTF 2019] EasySQL</h3>
+            <p>两个字符完成堆叠注入的逻辑或玩法。</p>
+            <p class="doc-meta">第 9 讲 注入 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="suctf-easysql.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-magenta">Reverse 逆向入门</p>
+            <h3>easyre</h3>
+            <p>IDA 字符串窗口看一眼，逆向方向尝鲜。</p>
+            <p class="doc-meta">逆向方向 · BUUCTF</p>
+            <a class="text-link ext" href="easyre.html">阅读复盘</a>
+          </article>
+          <article class="card lift">
+            <p class="card-tag tag-violet">Crypto 摩斯电码</p>
+            <h3>摩丝</h3>
+            <p>点划查表，摩斯电码解码。</p>
+            <p class="doc-meta">方向：密码 · BUUCTF / CTF²</p>
+            <a class="text-link ext" href="morse.html">阅读复盘</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="format" class="block">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker"><span>02</span> 收录与格式</p>
+          <h2>什么题会出现在这里</h2>
+          <p>三条收录标准，和每篇固定的四段结构。</p>
+        </header>
+        <div class="duo">
+          <article class="card">
+            <p class="card-tag tag-cyan">收录标准</p>
+            <ul class="ticks">
+              <li>平台公开的经典学习题（BUUCTF 系等），无保密要求</li>
+              <li>复盘为教师课堂化整理，参考来源随文附上</li>
+              <li>自制或未公开题目不收录</li>
+            </ul>
+          </article>
+          <article class="card">
+            <p class="card-tag tag-amber">每篇四段</p>
+            <ul class="ticks">
+              <li>题目背景：题面说了什么，要求交什么</li>
+              <li>考点分析：对应 Hello-CTF 的哪一节</li>
+              <li>复现步骤：从打开题目到提交成功</li>
+              <li>复盘与追问：常见卡点，和课堂追问的问题</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

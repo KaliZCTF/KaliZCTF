@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>WarmUp：白名单绕过的文件包含（公开经典题） · 题解区</title>
+  <meta name="description" content="[HCTF 2018] WarmUp 复盘：文件包含漏洞的白名单问号截断绕过。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-cyan">文件包含 · 公开经典题</p>
+      <h1>[HCTF 2018] WarmUp</h1>
+      <p class="doc-meta">考点：文件包含（白名单绕过） · 对应第 10 讲 文件 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>打开题目只有一张滑稽表情包，页面源码的注释里藏着入口提示。这是 HCTF 2018 的一道老题，被 BUUCTF 收录后成了几乎每份 Web 入门清单的第一题，CTF² 练习里也有同款。</p>
+
+      <h2>考点分析</h2>
+      <p>文件包含漏洞：后端把用户输入的 <code>file</code> 参数直接交给 <code>include</code>。防御手段是一个白名单校验类（<code>emmm::checkFile</code>），只允许 <code>source.php</code> 和 <code>hint.php</code> 两个文件名，但校验时把参数在问号处截断——这给了绕过空间。对应第 10 讲「文件」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>F12 查看首页源码，注释里提示访问 <code>source.php</code>。</li>
+        <li>审计 <code>source.php</code> 输出的类源码：白名单只有两个文件名，校验时用 <code>mb_strpos($page . "?", "?")</code> 把参数截断到问号之前。</li>
+        <li>再看 <code>hint.php</code>，页面上有进一步提示。</li>
+        <li>构造 payload，完成目录穿越读取 flag 文件。</li>
+      </ol>
+      <details>
+        <summary>Payload（点开查看）</summary>
+        <pre>?file=hint.php?/../../../../../../ffffllllaaaagggg</pre>
+        <p>校验时只看到问号前的 <code>hint.php</code>，白名单通过；<code>include</code> 拿到的是完整字符串，<code>?/</code> 之后的 <code>../</code> 继续按目录穿越解析。<code>../</code> 的层数按部署环境调整，穿越到位后读到的 <code>ffffllllaaaagggg</code> 就是 flag 文件。</p>
+      </details>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>穿越成功后页面直接输出 flag 文件内容。不同环境 Flag 值不同，以题目环境实际输出为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>常见卡点有两个：一是反复访问 hint.php 本身，没有去审计 source.php 里的校验代码；二是 <code>../</code> 层数不对。课堂会追问：白名单校验为什么会被一个问号绕过？合上这篇复盘，自己再打一遍。</p>
+      <p>参考来源：<a class="ext" href="https://www.cnblogs.com/abenben/p/18539444" target="_blank" rel="noopener noreferrer">博客园 · 一只本本的题解</a></p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

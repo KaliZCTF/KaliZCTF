@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>easycap：追踪 TCP 流（公开经典题） · 题解区</title>
+  <meta name="description" content="easycap 复盘：流量分析入门，追踪 TCP 流找到明文 Flag。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-amber">Misc 流量分析 · 公开经典题</p>
+      <h1>easycap</h1>
+      <p class="doc-meta">考点：追踪 TCP 流 · 对应第 5 讲 流量分析 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>一个 pcap 文件。流量分析的入门题：Flag 就在明文对话里，考核点是会不会用「追踪流」。</p>
+
+      <h2>考点分析</h2>
+      <p>追踪 TCP 流：Wireshark 把一条 TCP 连接的两端数据按对话顺序拼在一起显示。明文协议（HTTP、Telnet 等）的内容在这一视图下一览无余。对应第 5 讲「流量分析」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>Wireshark 打开 pcap。</li>
+        <li>右键任意一条 TCP 包 → 追踪流 → TCP 流（这题流量很小，流不多，逐个看就行）。</li>
+        <li>在某个流的明文对话里直接看到 Flag。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>形如 <code>flag{...}</code>，以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：协议过滤器（<code>tcp</code>、<code>http</code>）和「追踪流」的区别（一个筛选包，一个拼接对话）？流怎么编号（<code>tcp.stream eq 0</code>）？如果流量很大，怎么快速定位（先看协议分级统计）？</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

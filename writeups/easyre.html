@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>easyre：字符串窗口尝鲜（公开经典题） · 题解区</title>
+  <meta name="description" content="easyre 复盘：逆向入门，静态分析从字符串搜索开始。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-magenta">Reverse 逆向入门 · 公开经典题</p>
+      <h1>easyre</h1>
+      <p class="doc-meta">考点：静态分析入门（字符串窗口） · 方向：逆向（有 C 语言基础后正式开） · 平台：BUUCTF</p>
+
+      <h2>题目背景</h2>
+      <p>一个 exe 附件。逆向方向的预告题——课程把它排在 C 语言基础之后，这里先尝个鲜：有些逆向题根本不用「算」，用工具看一眼就行。</p>
+
+      <h2>考点分析</h2>
+      <p>静态分析第一步：字符串窗口。程序把 flag 硬编码在自己的数据里，只用来和用户输入做比较——所以它一定以明文存在于文件中。对应逆向方向的基础操作。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>用 IDA 打开 exe（免费替代：Ghidra；命令行党用 <code>strings easyre.exe</code>）。</li>
+        <li>Shift+F12 打开字符串窗口，逐条浏览。</li>
+        <li>形如 <code>flag{...}</code> 的字符串就是答案——主逻辑只是拿它和你的输入做比较。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>字符串窗口里的 <code>flag{...}</code> 明文，以题目文件为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：为什么「字符串搜索」是逆向的第一步（能直接命中就不反编译）？如果 flag 不以明文存在，下一步看什么（F5 反编译主函数，读懂比较逻辑，可能要反算加密）？这题当作正式开逆向前的方向预告。</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

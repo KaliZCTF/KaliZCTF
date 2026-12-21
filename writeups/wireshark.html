@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>wireshark：管理员登录流量（公开经典题） · 题解区</title>
+  <meta name="description" content="wireshark 复盘：过滤 POST 请求找到登录流量中的密码。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-amber">Misc 流量分析 · 公开经典题</p>
+      <h1>wireshark</h1>
+      <p class="doc-meta">考点：HTTP 登录流量过滤 · 对应第 5 讲 流量分析 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>提示说这是管理员登录网站的流量包——密码就藏在里面。和「被嗅探的流量」同一族，但多了过滤器用法。</p>
+
+      <h2>考点分析</h2>
+      <p>显示过滤器：登录动作通常是 <code>http.request.method == "POST"</code> 的提交请求。配合追踪流或分组字节流搜索，直接定位凭据。对应第 5 讲「流量分析」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>Wireshark 打开流量包。</li>
+        <li>过滤框输入 <code>http.request.method == "POST"</code>，只看提交类请求。</li>
+        <li>追踪对应 TCP 流，登录表单里的密码就是 Flag。也可以 Ctrl+F 在「分组字节流」里直接搜 flag 字符串。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>密码字段形如 <code>flag{...}</code>，以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：GET 和 POST 的参数分别出现在流量的哪里（GET 在 URL，POST 在请求体）？为什么能在流量里搜到明文（应用层未加密）？这个搜索技巧（Ctrl+F 选「分组字节流」）在所有流量题里通用。</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

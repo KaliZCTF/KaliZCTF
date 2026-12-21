@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>一眼就解密：Base64 识别（公开经典题） · 题解区</title>
+  <meta name="description" content="一眼就解密复盘：Base64 特征识别与一键解码。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-violet">Crypto Base64 · 公开经典题</p>
+      <h1>一眼就解密</h1>
+      <p class="doc-meta">考点：Base64 特征识别与解码 · 对应第 2 讲 编码 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>题名已经剧透：一眼就该看出编码方式。这类题训练的是「编码识别」——看到一段字符串，能快速判断它是哪种编码。</p>
+
+      <h2>考点分析</h2>
+      <p>Base64 特征：字符集是 A–Z、a–z、0–9 加 <code>+</code> 和 <code>/</code>，长度是 4 的倍数，结尾常见 <code>=</code> 或 <code>==</code> 补位。可逆编码，无密钥。对应第 2 讲「编码」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>对照特征确认 Base64（字符集、补位、长度）。</li>
+        <li>CyberChef 加「From Base64」模块（或 Python <code>base64.b64decode</code>），一键解码。</li>
+        <li>解码结果即 Flag。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>形如 <code>flag{...}</code>，以实际题目为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：Base32 的特征是什么（全大写加数字 2–7，没有小写）？Base64 和 URL 编码怎么快速区分（<code>+/=</code> 与补位 vs <code>%XX</code>）？解码结果是乱码时下一步查什么（可能先套了别的编码，多层编码从里往外剥）？</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

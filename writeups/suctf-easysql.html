@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>EasySQL：堆叠注入与逻辑或（公开经典题） · 题解区</title>
+  <meta name="description" content="[SUCTF 2019] EasySQL 复盘：堆叠注入配合 || 逻辑或，两个字符完成注入。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-magenta">SQL 注入 · 公开经典题</p>
+      <h1>[SUCTF 2019] EasySQL</h1>
+      <p class="doc-meta">考点：堆叠注入 + || 逻辑或 · 对应第 9 讲 注入 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>又是一个查询框。输入 1，页面返回 ARRAY 字样——说明查询语句本身是我们能控制的部分，而且结果以数组形式回显。</p>
+
+      <h2>考点分析</h2>
+      <p>堆叠注入可用（<code>;</code> 后接 show 能执行），说明后端形如 <code>select $query || flag from Flag</code>。关键知识：MySQL 默认模式下 <code>||</code> 是逻辑或而不是字符串拼接。select 被过滤，无法 union，但 <code>||</code> 的求值特性给了另一个出口。对应第 9 讲「注入」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>输入 <code>1;show tables#</code>，确认堆叠注入可用，看到 Flag 表。</li>
+        <li>select 被过滤，union 不可行。利用 <code>||</code> 逻辑或改写整个查询的形状。</li>
+        <li>提交最终 payload（见折叠块），页面输出整表内容，flag 列直接可见。</li>
+      </ol>
+      <details>
+        <summary>最终 Payload（点开查看）</summary>
+        <pre>*,1</pre>
+        <p>就两个字符。语句变成 <code>select *,1 || flag from Flag</code>：<code>1 || flag</code> 恒为 1，等于把整表带上常数列全部输出。另一种思路是把 SQL 模式切到 <code>PIPES_AS_CONCAT</code> 后用 <code>||</code> 拼子查询，<code>*,1</code> 更直接。</p>
+      </details>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>页面输出所有行，flag 列的值形如 <code>flag{...}</code>，以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：<code>||</code> 在 MySQL 默认模式和 ORACLE 里语义有什么不同（逻辑或 vs 字符串拼接）？堆叠注入的成立前提是什么（后端允许多语句执行）？为什么输入 ARRAY 会提示后端做了 <code>select ... || ...</code> 这种拼接？</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

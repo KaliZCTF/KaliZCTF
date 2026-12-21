@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Include：php://filter 读取源码（公开经典题） · 题解区</title>
+  <meta name="description" content="[ACTF2020 新生赛] Include 复盘：php://filter 伪协议编码读取源码。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-cyan">文件包含 · 公开经典题</p>
+      <h1>[ACTF2020 新生赛] Include</h1>
+      <p class="doc-meta">考点：文件包含（php://filter） · 对应第 10 讲 文件 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>点击页面上的 tips，URL 变成 <code>?file=flag.php</code>。Flag 藏在 flag.php 的注释里——直接包含这个文件会执行里面的 PHP 代码，源码一行都看不到。</p>
+
+      <h2>考点分析</h2>
+      <p>文件包含配合 <code>php://filter</code> 伪协议。题目过滤了 <code>php://input</code>、<code>zip://</code>、<code>phar://</code>、<code>data://</code> 等协议，但 <code>php://filter</code> 可用。对应第 10 讲「文件」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>点击 tips，确认 URL 中的 <code>file</code> 参数。</li>
+        <li>构造 payload（见下方折叠块），让文件内容以 Base64 形式输出。</li>
+        <li>把页面输出的 Base64 字符串解码，在注释中找到 Flag。</li>
+      </ol>
+      <details>
+        <summary>Payload（点开查看）</summary>
+        <pre>?file=php://filter/read=convert.base64-encode/resource=flag.php</pre>
+        <p>去掉 <code>read=</code> 的简写形式同样有效：<code>?file=php://filter/convert.base64-encode/resource=flag.php</code>。</p>
+      </details>
+      <details>
+        <summary>为什么要 Base64 编码（点开查看）</summary>
+        <p>直接 <code>?file=flag.php</code> 时，include 会执行里面的 PHP 代码，页面只显示执行结果而非源码。加上 <code>convert.base64-encode</code> 过滤器后，文件内容被编码成可打印字符，作为文本输出——绕过执行，实现源码读取。</p>
+      </details>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>Base64 解码后的注释内容形如 <code>flag{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}</code>。不同环境值不同，以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>常见卡点是 filter 读写器的写法记不住：<code>read=convert.base64-encode</code>。课堂会追问：为什么编码之后代码就不执行了？<code>php://filter</code> 还能串联哪些过滤器（进阶方向）。合上这篇复盘，自己再交一次。</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

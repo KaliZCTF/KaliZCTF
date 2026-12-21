@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>被嗅探的流量：明文凭据（公开经典题） · 题解区</title>
+  <meta name="description" content="被嗅探的流量复盘：明文协议里的登录凭据提取。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-amber">Misc 流量分析 · 公开经典题</p>
+      <h1>被嗅探的流量</h1>
+      <p class="doc-meta">考点：明文凭据嗅探 · 对应第 5 讲 流量分析 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>题目名就是提示：有人在嗅探网络。被嗅探到的是什么？登录过程走的是明文协议，账号密码在网络里裸奔。</p>
+
+      <h2>考点分析</h2>
+      <p>明文协议的凭据泄露：HTTP 的 POST 表单、FTP 的 USER/PASS 命令，内容不加密，抓包即可见。对应第 5 讲「流量分析」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>Wireshark 打开流量包。</li>
+        <li>过滤框输入 <code>http</code>（或 <code>ftp</code>），只看应用层明文协议。</li>
+        <li>找到登录请求（POST 表单，或 FTP 的 USER / PASS 命令行）。</li>
+        <li>提交的密码字段就是 Flag。</li>
+      </ol>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>密码字段形如 <code>flag{...}</code>，以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：HTTPS 为什么能防住这类嗅探（TLS 加密应用层数据）？回到守则第 2 条——「账号自己保管」，再想想为什么公共 Wi-Fi 上不登录敏感账号。这道题和守则是同一件事的两面。</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

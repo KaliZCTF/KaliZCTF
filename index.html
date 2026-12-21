@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
+<body id="top" class="home">
   <div class="bg" aria-hidden="true">
     <span class="orb orb-a"></span>
     <span class="orb orb-b"></span>
@@ -37,6 +37,7 @@
         <a href="#tracks">方向</a>
         <a href="#hello">Hello-CTF</a>
         <a href="#das">DASCTF</a>
+        <a href="writeups/">题解</a>
         <a href="#lab">实验</a>
         <a href="#terms">术语</a>
         <a href="#rules">守则</a>
@@ -431,10 +432,23 @@
       </div>
     </section>
 
+    <section id="writeups" class="block">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker"><span>08</span> 题解区</p>
+          <h2>公开经典题的复盘整理</h2>
+          <p>收录平台上公开的经典学习题复盘，只作教学整理，无保密内容。关键步骤和 Flag 默认折叠，避免干扰还没做题的同学。自制或未公开题目不收录。</p>
+        </header>
+        <div class="callout">
+          <p>每篇按「题目背景、考点分析、复现步骤、复盘与追问」四段写，先写完自己的四行记录再对照。<a href="writeups/">打开题解区</a></p>
+        </div>
+      </div>
+    </section>
+
     <section id="terms" class="block" data-slide="11">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker"><span>08</span> 术语</p>
+          <p class="kicker"><span>09</span> 术语</p>
           <h2>先统一这几个词</h2>
           <p>课上和两个平台里会反复出现。各一句，够用即可。</p>
         </header>
@@ -482,7 +496,7 @@
     <section id="rules" class="block" data-slide="12">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker"><span>09</span> 守则与工具</p>
+          <p class="kicker"><span>10</span> 守则与工具</p>
           <h2>练习限于这两个平台</h2>
           <p>平台上的题目和环境是课堂使用的靶场。工具只列名称和官网，用到哪一节再打开哪一个。</p>
         </header>
@@ -497,7 +511,7 @@
           </li>
           <li>
             <span>03</span>
-            <p>Flag 和题解写在实验记录里，不发布到公开网页或班级以外的渠道。</p>
+            <p>平台公开经典题的复盘整理在站内题解区；自制或未公开题目的 Flag 和题解不外传。</p>
           </li>
           <li>
             <span>04</span>
@@ -530,6 +544,7 @@
         <p>本页只做课程导航。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
       </div>
       <ul>
+        <li><a href="writeups/">题解区</a></li>
         <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
         <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
         <li><a class="ext" href="https://github.com/ProbiusOfficial/Hello-CTF" target="_blank" rel="noopener noreferrer">Hello-CTF 仓库</a></li>
@@ -565,7 +580,10 @@
     });
 
     const links = [...document.querySelectorAll(".nav-links a")];
-    const sections = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    const sections = links
+      .filter((link) => link.getAttribute("href").startsWith("#"))
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -679,6 +697,46 @@
     });
 
     if (slideFromHash()) enterPresent(slideFromHash());
+
+    /* 打印导出：beforeprint 时把 data-slide 节点克隆进 #print-deck 的 12 页画布，配合 styles.css 的 @media print */
+    const printDeck = document.createElement("div");
+    printDeck.id = "print-deck";
+    printDeck.setAttribute("aria-hidden", "true");
+    document.body.appendChild(printDeck);
+
+    function buildPrintDeck() {
+      printDeck.textContent = "";
+      const groups = new Map();
+      document.querySelectorAll("main [data-slide]").forEach((node) => {
+        const n = Number(node.dataset.slide);
+        if (!groups.has(n)) groups.set(n, []);
+        groups.get(n).push(node);
+      });
+      for (let n = 1; n <= slideTotal; n += 1) {
+        const page = document.createElement("div");
+        page.className = "print-page";
+        let pathList = null;
+        (groups.get(n) || []).forEach((node) => {
+          const clone = node.cloneNode(true);
+          clone.removeAttribute("data-slide");
+          clone.removeAttribute("id");
+          clone.classList.remove("is-current");
+          if (node.matches("ol.path > li")) {
+            if (!pathList) {
+              pathList = document.createElement("ol");
+              pathList.className = "path";
+              page.appendChild(pathList);
+            }
+            pathList.appendChild(clone);
+          } else {
+            pathList = null;
+            page.appendChild(clone);
+          }
+        });
+        printDeck.appendChild(page);
+      }
+    }
+    window.addEventListener("beforeprint", buildPrintDeck);
   </script>
 </body>
 </html>

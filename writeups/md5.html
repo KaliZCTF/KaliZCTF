@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>MD5：哈希反查（公开经典题） · 题解区</title>
+  <meta name="description" content="MD5 复盘：识别哈希特征并反查原文。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-violet">Crypto 哈希 · 公开经典题</p>
+      <h1>MD5</h1>
+      <p class="doc-meta">考点：MD5 哈希识别与反查 · 方向：密码 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>题目给一段 32 位十六进制字符串。32 位 hex 是 MD5 的标准长相——这类题比的不是计算，是「拿到哈希之后去哪查」。</p>
+
+      <h2>考点分析</h2>
+      <p>MD5 是单向哈希，不能解密，只能反查或爆破：拿密文去在线哈希库（CMD5、SOMD5）查询，或用字典本地跑。CTF 入门题的原文多是短单词、常见短语或纯数字，命中率很高。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>确认特征：长度 32、字符集 0–9 和 a–f，判定为 MD5。</li>
+        <li>优先在线查询：CMD5 / SOMD5 粘贴密文。</li>
+        <li>查不到再用字典本地爆破（hashcat：常见弱口令、纯数字、生日组合）。</li>
+        <li>得到的原文就是 Flag（是否包 <code>flag{}</code> 按题目要求）。</li>
+      </ol>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：MD5 为什么不可逆（有损压缩，多对一）？加盐之后为什么在线库就查不到了？CTF 里常和 MD5 一起出现的还有哪些哈希（SHA-1 是 40 位、SHA-256 是 64 位）？</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Havefun：源码注释泄露（公开经典题） · 题解区</title>
+  <meta name="description" content="[极客大挑战 2019] Havefun 复盘：源码注释里残留的参数逻辑。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-cyan">Web 源码审计 · 公开经典题</p>
+      <h1>[极客大挑战 2019] Havefun</h1>
+      <p class="doc-meta">考点：源码注释泄露 · 对应第 8 讲 信息收集 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>页面是一只猫。看到奇怪的交互元素先别急着点，F12 看看源码——第一课就是把「查看源代码」变成肌肉记忆。</p>
+
+      <h2>考点分析</h2>
+      <p>源码注释泄露。页面注释里残留了一段被注释掉的 PHP 代码，说明 <code>cat</code> 参数背后有分支逻辑，条件成立时会输出 Flag。对应第 8 讲「信息收集」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li>F12 查看页面源码，注释里出现 <code>$cat=$_GET['cat'];</code> 和一个条件输出。</li>
+        <li>按注释逻辑构造 URL：<code>?cat=dog</code>。</li>
+        <li>页面输出 Flag。</li>
+      </ol>
+      <details>
+        <summary>完整注释代码（点开查看）</summary>
+        <pre>//$cat=$_GET['cat'];
+//if($cat=='dog'){ echo 'Syc{cat_cat_cat_cat}'; }</pre>
+        <p>条件是 <code>cat</code> 等于 <code>dog</code>，满足就输出 Flag。</p>
+      </details>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p><code>Syc{cat_cat_cat_cat}</code>。不同环境以实际输出为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>常见卡点是没有查看源码的习惯。课堂会追问：除了注释，源码里还有什么值得看（JS 逻辑、隐藏表单、指向备份文件的路径）？</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

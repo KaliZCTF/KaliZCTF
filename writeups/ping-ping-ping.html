@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ping Ping Ping：命令执行过滤绕过（公开经典题） · 题解区</title>
+  <meta name="description" content="[GXYCTF2019] Ping Ping Ping 复盘：空格与关键词过滤的绕过。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="sub">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <small>CTF LAB</small>
+          <strong>实训导航</strong>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">返回题目列表</a>
+        <a href="../">返回主站</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <p class="card-tag tag-cyan">Web 命令执行绕过 · 公开经典题</p>
+      <h1>[GXYCTF2019] Ping Ping Ping</h1>
+      <p class="doc-meta">考点：命令执行过滤绕过 · 对应第 11 讲 命令执行 · 平台：BUUCTF / CTF²</p>
+
+      <h2>题目背景</h2>
+      <p>和 Exec 同款 ping 界面，但过滤规则多得多：空格没了，flag 这个关键词也不让出现在输入里。Exec 是入门，这题是绕过滤的第一课。</p>
+
+      <h2>考点分析</h2>
+      <p>两个过滤两套绕法：空格用 <code>$IFS$1</code> 代替（IFS 是 bash 的内部字段分隔符）；flag 关键词用变量拼接绕过——先 <code>a=g</code>，再用 <code>fla$a</code> 在执行时才拼出完整词。对应第 11 讲「命令执行」。</p>
+
+      <h2>复现步骤</h2>
+      <ol>
+        <li><code>?ip=127.0.0.1|ls</code>——看到 flag.php 和 index.php。</li>
+        <li>直接 <code>|cat flag.php</code> 被拦：提示里说明 flag 关键词被过滤；顺手试空格也过不了。</li>
+        <li>组合绕过：先定义变量 <code>a=g</code>，再用 <code>fla$a</code> 拼出 flag、<code>$IFS$1</code> 顶替空格。</li>
+        <li>页面输出的 PHP 源码注释里就有 Flag。</li>
+      </ol>
+      <details>
+        <summary>最终 Payload（点开查看）</summary>
+        <pre>?ip=127.0.0.1;a=g;cat$IFS$1fla$a.php</pre>
+        <p><code>a=g</code> 定义变量；<code>fla$a</code> 在执行时拼成 flag，避开输入侧的关键词检查；<code>$IFS$1</code> 充当空格。</p>
+      </details>
+      <details>
+        <summary>Flag（点开显示）</summary>
+        <p>输出的源码注释里形如 <code>flag{...}</code>，以实际环境为准。</p>
+      </details>
+
+      <h2>复盘与追问</h2>
+      <p>课堂会追问：<code>$IFS</code>、<code>${IFS}</code>、<code>$IFS$1</code> 写法的区别？还有哪些空格替代方案（<code>&lt;</code>、<code>&lt;&lt;</code>、<code>{cat,flag.php}</code> 花括号展开）？为什么变量拼接能骗过正则（正则检查的是输入原文，拼接发生在执行时）？</p>
+      <p class="doc-back"><a href="./">← 返回题目列表</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>题解区</strong>
+        <p>收录公开经典题的教学整理。教程以 Hello-CTF 为准，题目以 CTF² 为准。</p>
+      </div>
+      <ul>
+        <li><a href="../">返回主站</a></li>
+        <li><a class="ext" href="https://hello-ctf.com/" target="_blank" rel="noopener noreferrer">Hello-CTF</a></li>
+        <li><a class="ext" href="https://ctf2.dasctf.com/" target="_blank" rel="noopener noreferrer">CTF²</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
