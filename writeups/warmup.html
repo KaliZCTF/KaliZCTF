@@ -44,12 +44,27 @@
         <li>F12 查看首页源码，注释里提示访问 <code>source.php</code>。</li>
         <li>审计 <code>source.php</code> 输出的类源码：白名单只有两个文件名，校验时用 <code>mb_strpos($page . "?", "?")</code> 把参数截断到问号之前。</li>
         <li>再看 <code>hint.php</code>，页面上有进一步提示。</li>
-        <li>构造 payload，完成目录穿越读取 flag 文件。</li>
+        <li>构造 payload——同一个字符串要骗过「白名单校验」和「路径解析」两层逻辑，拆解见下方折叠块。</li>
       </ol>
       <details>
-        <summary>Payload（点开查看）</summary>
-        <pre>?file=hint.php?/../../../../../../ffffllllaaaagggg</pre>
-        <p>校验时只看到问号前的 <code>hint.php</code>，白名单通过；<code>include</code> 拿到的是完整字符串，<code>?/</code> 之后的 <code>../</code> 继续按目录穿越解析。<code>../</code> 的层数按部署环境调整，穿越到位后读到的 <code>ffffllllaaaagggg</code> 就是 flag 文件。</p>
+        <summary>Payload 与原理拆解（点开查看）</summary>
+        <pre>?file=hint.php?/../../../../ffffllllaaaagggg</pre>
+        <p>先看 URL：<code>index.php</code> 之后的第一个 <code>?</code> 是查询串的起点，所以 <code>file</code> 的值是 <code>hint.php?/../../../../ffffllllaaaagggg</code>——值里的第二个 <code>?</code> 是普通字符，服务器不会截断它。这个字符串接下来被两层逻辑各「看」一遍，两层都放行，攻击才成立。</p>
+        <p><b>第一层：白名单校验——纯字符串操作，不碰文件系统。</b><code>checkFile</code> 用 <code>mb_strpos($page . "?", "?")</code> 找到第一个问号的位置，再截断：</p>
+        <pre>输入   hint.php?/../../../../ffffllllaaaagggg
+截断   取第一个 ? 之前的部分 → hint.php
+比对   hint.php 在白名单里  → 放行</pre>
+        <p>校验从头到尾没查过文件系统，它以为要包含的是 hint.php。</p>
+        <p><b>第二层：include 的路径解析——按组件逐个处理。</b>假设 PHP 的工作目录（web 根）是 <code>/var/www/html</code>，flag 文件 <code>ffffllllaaaagggg</code> 恰好在根目录 <code>/</code> 下。include 拿到完整字符串，从起始目录出发逐个组件解析：</p>
+        <pre>起始目录              /var/www/html
+组件 hint.php?/       /var/www/html/hint.php?/   ← 先记下这个组件，不检查它是否存在
+组件 ../              /var/www/html              ← 弹栈，退回 web 根
+组件 ../              /var/www
+组件 ../              /var
+组件 ../              /                          ← 正好四步，站到根目录
+组件 ffffllllaaaagggg /ffffllllaaaagggg          ← flag 文件，读出内容</pre>
+        <p><b><code>hint.php?</code> 为什么合法：</b>Linux 对文件名的限制只有两个字节——路径分隔符 <code>/</code> 和空字节，<code>?</code> 不在被禁之列，所以 <code>hint.php?</code> 在 Linux 文件系统中是一个完全合法的文件名；<code>?</code> 的特殊含义只存在于 shell 的通配符展开那一层，文件系统本身并不认识它。而在 include 的本地路径解析逻辑里，<code>hint.php?</code> 也只是一个普通的路径组件（component）：PHP 在把路径交给系统前先按组件做规范化，<code>..</code> 就是简单的弹栈，既不检查这个组件对应的目录是否真实存在，也不会把它当通配符或查询串处理。</p>
+        <p><b>层数怎么定：</b>从 <code>/var/www/html</code> 爬到根目录本来要 3 个 <code>../</code>（html → var/www → var → /），多出来的 <code>hint.php?</code> 这一层又多要 1 个，所以正好 4 个：4 个 <code>../</code> 刚好站到根目录，读 <code>ffffllllaaaagggg</code> 一击即中。多写也能用（根目录的 <code>..</code> 原地踏步），但按环境算准最干净。</p>
       </details>
       <details>
         <summary>Flag（点开显示）</summary>
@@ -57,8 +72,7 @@
       </details>
 
       <h2>复盘与追问</h2>
-      <p>常见卡点有两个：一是反复访问 hint.php 本身，没有去审计 source.php 里的校验代码；二是 <code>../</code> 层数不对。课堂会追问：白名单校验为什么会被一个问号绕过？合上这篇复盘，自己再打一遍。</p>
-      <p>参考来源：<a class="ext" href="https://www.cnblogs.com/abenben/p/18539444" target="_blank" rel="noopener noreferrer">博客园 · 一只本本的题解</a></p>
+      <p>常见卡点有两个：一是反复访问 hint.php 本身，没有去审计 source.php 里的校验代码；二是 <code>../</code> 层数不对。课堂会追问：同一个字符串，白名单校验和 include 各自「看到」了什么？如果防御改成先用 realpath 把路径规范化、再拿结果比对白名单，这个 payload 还成立吗——不成立：规范化后的 <code>/ffffllllaaaagggg</code> 不在白名单里，问号截断骗得过字符串校验，骗不过真实路径比对。合上这篇复盘，自己再打一遍。</p>
       <p class="doc-back"><a href="./">← 返回题目列表</a></p>
     </article>
   </main>
